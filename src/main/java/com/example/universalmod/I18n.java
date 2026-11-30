@@ -418,5 +418,92 @@ public class I18n {
         a("жду перезарядку", "qayta zaryadlanishni kutyapman", "waiting for cooldown");
         a("Авто-кристалл", "Avto-kristall", "Auto crystal");
         a("Кристалл на обсидиан", "Obsidianga kristall", "Crystal on obsidian");
+        a("Зачар.: —", "Sehr: —", "Ench.: —");
+        a("Зачар.: нет", "Sehr: yo'q", "Ench.: off");
+        a("Зачар.: точно", "Sehr: aniq", "Ench.: exact");
+        a("Зачар.: ≥", "Sehr: ≥", "Ench.: ≥");
+        a("Зачарование", "Sehr", "Enchant");
+        a("У правила нет зачарований. Возьмите в руку такой же предмет с зачарованиями и нажмите — они запишутся",
+          "Qoidada sehrlar yo'q. Qo'lingizga sehrli shunday buyum oling va bosing — ular yoziladi",
+          "This rule has no enchantments. Hold the same item with enchantments and click to record them");
+        a("Только с точно такими же зачарованиями: ", "Faqat aynan shunday sehrlar bilan: ", "Only with exactly these enchantments: ");
+        a(". Нажмите — следующий режим", ". Bosing — keyingi rejim", ". Click for the next mode");
+        a("С этими зачарованиями и уровнем не ниже: ", "Shu sehrlar va daraja kamida: ", "With these enchantments, level at least: ");
+        a("Зачарования не важны (запомнено: ", "Sehrlar muhim emas (eslab qolingan: ", "Enchantments ignored (saved: ");
+        a("). Нажмите — следующий режим", "). Bosing — keyingi rejim", "). Click for the next mode");
+        a("Зачарования правила", "Qoida sehrlari", "Rule enchantments");
+        a("Зачар.: ", "Sehr: ", "Ench.: ");
+        a("Выбрать, какие зачарования важны. Нажмите, чтобы настроить", "Qaysi sehrlar muhimligini tanlang. Sozlash uchun bosing", "Choose which enchantments matter. Click to set up");
+        a("Зачарования не важны. Нажмите, чтобы настроить", "Sehrlar muhim emas. Sozlash uchun bosing", "Enchantments are ignored. Click to set up");
+        a("Важно: ", "Muhim: ", "Required: ");
+        a(" (уровень не ниже)", " (daraja kamida)", " (level at least)");
+        a(" (уровень точно)", " (daraja aynan)", " (exact level)");
+        a(". Остальные зачарования предмета не важны. Нажмите, чтобы настроить", ". Buyumning boshqa sehrlari muhim emas. Sozlash uchun bosing", ". Other enchantments don't matter. Click to set up");
+        a("Учитывать это зачарование или нет", "Bu sehrni hisobga olish yoki yo'q", "Whether this enchantment counts");
+        a("Уровень: точно", "Daraja: aynan", "Level: exact");
+        a("Уровень: не ниже", "Daraja: kamida", "Level: at least");
+        a("Зачарования: не важны", "Sehrlar: muhim emas", "Enchantments: ignored");
+        a("Точно — уровень должен совпасть (острота 5 — только острота 5). Не ниже — подойдёт и выше. Не важны — зачарования не смотрим",
+          "Aynan — daraja mos kelishi kerak (o'tkirlik 5 — faqat 5). Kamida — yuqorisi ham mos. Muhim emas — sehrlarga qaralmaydi",
+          "Exact — level must match (Sharpness 5 only). At least — higher is fine. Ignored — enchantments are not checked");
+        a("Взять из руки", "Qo'ldan olish", "Take from hand");
+        a("Записать зачарования с такого же предмета в основной руке", "Asosiy qo'ldagi shunday buyumdan sehrlarni yozish", "Record enchantments from the same item in your main hand");
+        a("Зачарований нет. Возьмите в руку такой же предмет с зачарованиями", "Sehrlar yo'q. Qo'lingizga sehrli shunday buyum oling", "No enchantments. Hold the same item with enchantments");
+        a("и нажмите «Взять из руки»", "va «Qo'ldan olish» tugmasini bosing", "and click “Take from hand”");
+        a("+ Из левой руки", "+ Chap qo'ldan", "+ From off-hand");
+        a("Предмет из левой руки (щит, тотем) станет ценным для второй руки", "Chap qo'ldagi buyum (qalqon, totem) ikkinchi qo'l uchun qimmatli bo'ladi", "The off-hand item (shield, totem) becomes valuable for the off-hand slot");
+        a("Броня: ", "Zirh: ", "Armor: ");
+        a("При открытии инвентаря само надевает лучшую алмазную и незеритовую броню из инвентаря (по уровню защиты)", "Inventar ochilganda inventardagi eng yaxshi olmos va netherit zirhni o'zi kiyadi (himoya darajasi bo'yicha)", "On opening the inventory, auto-equips the best diamond and netherite armor from it (by protection level)");
+        a("Точно заменить всё?", "Hammasini almashtirasizmi?", "Replace everything?");
+        a("Стандартный набор", "Standart to'plam", "Default set");
+        a("Заменить все правила стандартными: щит/тотем, меч, топор, заряды ветра, яблоки, еда, зелье силы, лук, копьё, стрелы. Нажмите дважды", "Barcha qoidalarni standartlarga almashtirish: qalqon/totem, qilich, bolta, shamol zaryadlari, olmalar, ovqat, kuch iksiri, kamon, nayza, o'qlar. Ikki marta bosing", "Replace all rules with the default ones: shield/totem, sword, axe, wind charges, apples, food, strength potion, bow, spear, arrows. Click twice");
+        a("любой меч", "har qanday qilich", "any sword");
+        a("любой топор", "har qanday bolta", "any axe");
+        a("любое копьё", "har qanday nayza", "any spear");
+        a("любой лук", "har qanday kamon", "any bow");
+        a("любая еда", "har qanday ovqat", "any food");
+        a(" — по остроте", " — o'tkirlik bo'yicha", " — by sharpness");
+        a(" — по рывку", " — siltanish bo'yicha", " — by lunge");
+        a(" — по силе", " — kuch bo'yicha", " — by power");
+        a(" — по насыщению", " — to'yimlilik bo'yicha", " — by saturation");
+        a("Щит", "Qalqon", "Shield");
+        a("Тотем бессмертия", "O'lmaslik totemi", "Totem of Undying");
+        a("Меч (лучшая острота)", "Qilich (eng yaxshi o'tkirlik)", "Sword (best sharpness)");
+        a("Топор (лучшая острота)", "Bolta (eng yaxshi o'tkirlik)", "Axe (best sharpness)");
+        a("Заряд ветра", "Shamol zaryadi", "Wind charge");
+        a("Золотое яблоко", "Oltin olma", "Golden apple");
+        a("Зачарованное золотое яблоко", "Sehrli oltin olma", "Enchanted golden apple");
+        a("Еда (лучшая по насыщению)", "Ovqat (eng to'yimli)", "Food (best saturation)");
+        a("Зелье силы II", "Kuch iksiri II", "Potion of Strength II");
+        a("Зелье силы", "Kuch iksiri", "Potion of Strength");
+        a("Зелье силы (долгое)", "Kuch iksiri (uzoq)", "Potion of Strength (long)");
+        a("Лук (лучшая сила)", "Kamon (eng yaxshi kuch)", "Bow (best power)");
+        a("Копьё (лучший рывок)", "Nayza (eng yaxshi siltanish)", "Spear (best lunge)");
+        a("Стрелы", "O'qlar", "Arrows");
+        a("Спектральные стрелы", "Spektral o'qlar", "Spectral arrows");
+        a("Стрелы с эффектом", "Effektli o'qlar", "Tipped arrows");
+        a("+убирать", "+yig'ish", "+clean up");
+        a("надевать", "kiyish", "equip");
+        a("Надевать: при открытии инвентаря само надевает лучшую алмазную и незеритовую броню. +убирать: ещё и лишнюю (хуже лучшей) курсором кладёт в сундук, а в инвентаре выбрасывает. Нажмите — следующий режим",
+          "Kiyish: inventar ochilganda eng yaxshi olmos va netherit zirhni kiyadi. +yig'ish: ortiqcha (yomonroq) zirhni kursor bilan sandiqqa soladi, inventarda tashlaydi. Bosing — keyingi rejim",
+          "Equip: auto-equips the best diamond and netherite armor when the inventory opens. +clean up: also uses the cursor to put worse spare armor into the chest, or drops it from the inventory. Click for the next mode");
+        a("любой шлем", "har qanday dubulg'a", "any helmet");
+        a("любой нагрудник", "har qanday ko'krak qalqoni", "any chestplate");
+        a("любые поножи", "har qanday shim zirh", "any leggings");
+        a("любые ботинки", "har qanday etik", "any boots");
+        a(" (незерит)", " (netherit)", " (netherite)");
+        a(" (от алмаза)", " (olmosdan)", " (diamond or better)");
+        a(" (от железа)", " (temirdan)", " (iron or better)");
+        a(" — по защите", " — himoya bo'yicha", " — by protection");
+        a("Меч (от железа, лучшая острота)", "Qilich (temirdan, eng yaxshi o'tkirlik)", "Sword (iron+, best sharpness)");
+        a("Топор (от железа, лучшая острота)", "Bolta (temirdan, eng yaxshi o'tkirlik)", "Axe (iron+, best sharpness)");
+        a("Копьё с рывком (любое)", "Siltanishli nayza (har qanday)", "Spear with lunge (any)");
+        a("Шлем (лучший)", "Dubulg'a (eng yaxshi)", "Helmet (best)");
+        a("Нагрудник (лучший)", "Ko'krak qalqoni (eng yaxshi)", "Chestplate (best)");
+        a("Поножи (лучшие)", "Shim zirh (eng yaxshi)", "Leggings (best)");
+        a("Ботинки (лучшие)", "Etik (eng yaxshi)", "Boots (best)");
+        a("любые стрелы", "har qanday o'qlar", "any arrows");
+        a(" — с эффектом лучше", " — effektlisi yaxshiroq", " — with effect is better");
+        a("Стрелы (с эффектом лучше)", "O'qlar (effektlisi yaxshiroq)", "Arrows (with effect is better)");
     }
 }

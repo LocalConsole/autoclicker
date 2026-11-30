@@ -35,9 +35,9 @@ public class WorldOutlines {
 
         boolean frames = ClickerConfig.showFrames && ClickerConfig.frameSolid;
         boolean invis = ClickerConfig.showInvisible && ClickerConfig.invisOutline;
-        EntityHitResult hit = hitboxTarget(mc);
+        boolean hitbox = ClickerConfig.hitboxHighlight && mc.currentScreen == null;
         List<BlockPos> found = ContainerSearch.matchingPositions(mc);
-        if (!frames && !invis && hit == null && found.isEmpty()) return;
+        if (!frames && !invis && !hitbox && found.isEmpty()) return;
 
         MatrixStack matrices = ctx.matrices();
         VertexConsumerProvider consumers = ctx.consumers();
@@ -47,12 +47,7 @@ public class WorldOutlines {
         Vec3d cp = ContainerSearch.cameraPos(mc.gameRenderer.getCamera(), mc);
         float width = Math.max(2.5f, mc.getWindow().getFramebufferWidth() / 1920.0f * 2.5f);
 
-        if (hit != null) {
-            Entity e = hit.getEntity();
-            float tp = mc.getRenderTickCounter().getTickProgress(false);
-            Vec3d shift = e.getLerpedPos(tp).subtract(e.getX(), e.getY(), e.getZ());
-            drawBox(matrices, vc, e.getBoundingBox().offset(shift), cp, color(ClickerConfig.hitboxColor), width);
-        }
+        if (hitbox) drawHitboxes(mc, matrices, vc, cp, width);
         for (BlockPos p : found) {
             drawBox(matrices, vc, new Box(p), cp, 0xFFFF3030, width);
         }
@@ -69,14 +64,19 @@ public class WorldOutlines {
         }
     }
 
-    /** Цель для рамки хитбокса: сущность под прицелом, если удар будет полной силы. */
-    private static EntityHitResult hitboxTarget(MinecraftClient mc) {
-        if (!ClickerConfig.hitboxHighlight || mc.currentScreen != null) return null;
-        HitResult h = mc.crosshairTarget;
-        if (!(h instanceof EntityHitResult ehr)) return null;
-        if (!ehr.getEntity().isAttackable()) return null;
-        if (mc.player.getAttackCooldownProgress(0.0f) < 1.0f) return null;
-        return ehr;
+    /**
+     * Подсветка хитбокса: только у существа под прицелом и только когда удар будет полной силы.
+     * Рамка рисуется ровно по хитбоксу (как белый хитбокс F3+B, только вашим цветом и толще),
+     * а не отдельной коробкой поверх. Отвели прицел или идёт перезарядка — подсветки нет.
+     */
+    private static void drawHitboxes(MinecraftClient mc, MatrixStack m, VertexConsumer vc, Vec3d cp, float width) {
+        if (!(mc.crosshairTarget instanceof EntityHitResult ehr)) return;
+        if (mc.player.getAttackCooldownProgress(0.0f) < 1.0f) return;
+        Entity e = ehr.getEntity();
+        if (!e.isAlive()) return;
+        float tp = mc.getRenderTickCounter().getTickProgress(false);
+        Vec3d shift = e.getLerpedPos(tp).subtract(e.getX(), e.getY(), e.getZ());
+        drawBox(m, vc, e.getBoundingBox().offset(shift), cp, color(ClickerConfig.hitboxColor), width * 1.6f);
     }
 
     private static int color(int idx) {
