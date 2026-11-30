@@ -464,6 +464,7 @@ public class I18n {
         a("любая еда", "har qanday ovqat", "any food");
         a(" — по остроте", " — o'tkirlik bo'yicha", " — by sharpness");
         a("Ценность: ", "Qiymat: ", "Value: ");
+        a("Не брать без зачарований (оружие, лук, броня)", "Sehrsiz olmaslik (qurol, kamon, zirh)", "Skip unenchanted (weapons, bow, armor)");
         a("Ценность выключена", "Qiymat o'chirilgan", "Value system is off");
         a("Ценность предметов включена", "Buyumlar qiymati yoqilgan", "Item value enabled");
         a("Включает и выключает всю ценность: значки, авто-перекладку и клавиши. Правила не удаляются", "Butun qiymat tizimini yoqadi va o'chiradi: belgilar, avto-ko'chirish va tugmalar. Qoidalar o'chirilmaydi", "Turns the whole value system on or off: marks, auto-sorting and keys. Rules are kept");

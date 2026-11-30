@@ -333,6 +333,9 @@ public class ValueSystem {
         if (r.kind.isEmpty() ? !r.item.equals(itemId(st)) : !kindMatch(r.kind, st)) return false;
         if (!r.kind.isEmpty() && r.minMat > 0 && material(st) < r.minMat) return false;
         if (!r.potion.isEmpty() && !r.potion.equals(potionOf(st))) return false;
+        // оружие и броня «по уровню зачарования» без единого зачарования не нужны
+        if (ClickerConfig.valueNeedEnch && !r.kind.isEmpty() && (r.metric.equals("sharp") || r.metric.equals("power")
+                || r.metric.equals("lunge") || r.metric.equals("armor")) && enchOf(st).isEmpty()) return false;
         if (r.kind.isEmpty() && r.exact && !(r.name.equals(nameOf(st)) && r.model.equals(modelOf(st)) && r.cmd.equals(cmdOf(st)))) return false;
         return enchOk(r, st);
     }
@@ -566,8 +569,10 @@ public class ValueSystem {
         add("totem_of_undying", "", "", "", 2, OFFHAND, "Тотем бессмертия");
         add("iron_sword", "sword", "sharp", "", 1, 0, "Меч (от железа, лучшая острота)");
         minMat(3);
+        enchs("sharpness", "unbreaking", "mending");
         add("iron_axe", "axe", "sharp", "", 1, 1, "Топор (от железа, лучшая острота)");
         minMat(3);
+        enchs("sharpness", "unbreaking", "mending");
         add("wind_charge", "", "", "", 1, 2, "Заряд ветра");
         add("golden_apple", "", "", "", 1, 3, "Золотое яблоко");
         add("enchanted_golden_apple", "", "", "", 1, 4, "Зачарованное золотое яблоко");
@@ -576,6 +581,7 @@ public class ValueSystem {
         add("potion", "", "", "minecraft:strength", 2, 6, "Зелье силы");
         add("potion", "", "", "minecraft:long_strength", 1, 6, "Зелье силы (долгое)");
         add("bow", "bow", "power", "", 1, 7, "Лук (лучшая сила)");
+        enchs("power", "infinity", "unbreaking", "mending");
         add("iron_spear", "spear", "lunge", "", 1, 8, "Копьё с рывком (любое)");
         needEnch("minecraft:lunge", 1);
         // три клетки под стрелы: любые, но с эффектом лучше; в клетках разные виды
@@ -586,16 +592,36 @@ public class ValueSystem {
         // лучшая алмазная/незеритовая броня — в четырёх клетках рядом со стрелами
         add("diamond_helmet", "helmet", "armor", "", 1, 12, "Шлем (лучший)");
         minMat(4);
+        enchs("protection", "unbreaking", "mending");
         add("diamond_chestplate", "chestplate", "armor", "", 1, 13, "Нагрудник (лучший)");
         minMat(4);
+        enchs("protection", "unbreaking", "mending");
         add("diamond_leggings", "leggings", "armor", "", 1, 14, "Поножи (лучшие)");
         minMat(4);
+        enchs("protection", "unbreaking", "mending");
         add("diamond_boots", "boots", "armor", "", 1, 15, "Ботинки (лучшие)");
         minMat(4);
+        enchs("protection", "unbreaking", "mending");
     }
 
     private static void minMat(int m) {
         rules.get(rules.size() - 1).minMat = m;
+    }
+
+    /**
+     * Зачарования стандартного правила: все включены и обязательны (уровень не ниже 1); выше уровень — ценнее.
+     * Любое можно выключить в меню зачарований правила.
+     */
+    private static void enchs(String must, String... optional) {
+        Rule r = rules.get(rules.size() - 1);
+        List<String> l = new ArrayList<>();
+        l.add("minecraft:" + must + "=1");
+        for (String o : optional) {
+            l.add("minecraft:" + o + "=1");
+        }
+        Collections.sort(l);
+        r.ench = l;
+        r.enchMode = 2; // не ниже
     }
 
     private static void needEnch(String id, int level) {

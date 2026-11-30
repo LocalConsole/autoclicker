@@ -173,6 +173,8 @@ public class ClickerConfig {
     public static boolean valueAuto = true;
     /** Вся система ценности: значки, авто-перекладка, клавиши. */
     public static boolean valueOn = true;
+    /** Не брать без зачарований мечи, топоры, луки, копья и броню из стандартного набора. */
+    public static boolean valueNeedEnch = true;
     public static int valueRetries = 3;
     public static int valueDelay = 2;
     public static boolean valueCursor = true;
@@ -381,6 +383,7 @@ public class ClickerConfig {
         boolean wpWorld = true;
         boolean valueAuto = true;
         boolean valueOn = true;
+        boolean valueNeedEnch = true;
         int valueRetries = 3;
         int valueDelay = 2;
         boolean valueCursor = true;
@@ -632,6 +635,7 @@ public class ClickerConfig {
             wpWorld = d.wpWorld;
             valueAuto = d.valueAuto;
             valueOn = d.valueOn;
+            valueNeedEnch = d.valueNeedEnch;
             valueCursor = d.valueCursor;
             valueMarks = d.valueMarks;
             valueArmor = d.valueArmor;
@@ -846,6 +850,7 @@ public class ClickerConfig {
         d.wpWorld = wpWorld;
         d.valueAuto = valueAuto;
         d.valueOn = valueOn;
+        d.valueNeedEnch = valueNeedEnch;
         d.valueRetries = valueRetries;
         d.valueDelay = valueDelay;
         d.valueCursor = valueCursor;

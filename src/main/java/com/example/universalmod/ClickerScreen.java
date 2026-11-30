@@ -724,6 +724,8 @@ public class ClickerScreen extends Screen {
                 .dimensions(x0, 0, wd(K_VALUE_MENU), 20).build(), K_VALUE_MENU);
         toggle("Ценность предметов включена", () -> ClickerConfig.valueOn,
                 () -> ClickerConfig.valueOn = !ClickerConfig.valueOn, -1);
+        toggle("Не брать без зачарований (оружие, лук, броня)", () -> ClickerConfig.valueNeedEnch,
+                () -> ClickerConfig.valueNeedEnch = !ClickerConfig.valueNeedEnch, -1);
         labelRow("Ценность: отметить предмет", K_VALUE_MARK);
         labelRow("Ценность: забрать ценное", K_VALUE_TAKE);
         toggle("Забирать ценное при открытии сундука", () -> ClickerConfig.valueAuto,
