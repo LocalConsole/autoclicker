@@ -171,6 +171,8 @@ public class ClickerConfig {
     public static int rerollMax = 500;
     public static boolean wpWorld = true;
     public static boolean valueAuto = true;
+    /** Вся система ценности: значки, авто-перекладка, клавиши. */
+    public static boolean valueOn = true;
     public static int valueRetries = 3;
     public static int valueDelay = 2;
     public static boolean valueCursor = true;
@@ -378,6 +380,7 @@ public class ClickerConfig {
         int rerollMax = 500;
         boolean wpWorld = true;
         boolean valueAuto = true;
+        boolean valueOn = true;
         int valueRetries = 3;
         int valueDelay = 2;
         boolean valueCursor = true;
@@ -628,6 +631,7 @@ public class ClickerConfig {
             rerollMax = d.rerollMax <= 0 ? 500 : Math.min(5000, d.rerollMax);
             wpWorld = d.wpWorld;
             valueAuto = d.valueAuto;
+            valueOn = d.valueOn;
             valueCursor = d.valueCursor;
             valueMarks = d.valueMarks;
             valueArmor = d.valueArmor;
@@ -841,6 +845,7 @@ public class ClickerConfig {
         d.rerollMax = rerollMax;
         d.wpWorld = wpWorld;
         d.valueAuto = valueAuto;
+        d.valueOn = valueOn;
         d.valueRetries = valueRetries;
         d.valueDelay = valueDelay;
         d.valueCursor = valueCursor;

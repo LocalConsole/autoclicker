@@ -53,7 +53,13 @@ public class ValueScreen extends Screen {
 
         // строка настроек
         int sy = py + 34 + help.size() * 10;
-        int n = 6, gap = 4, bw = (pw - 16 - gap * (n - 1)) / n, bx = px + 8;
+        int n = 7, gap = 4, bw = (pw - 16 - gap * (n - 1)) / n, bx = px + 8;
+        addDrawableChild(ButtonWidget.builder(Text.literal(I18n.t("Ценность: ") + onOff(ClickerConfig.valueOn)), b -> {
+            ClickerConfig.valueOn = !ClickerConfig.valueOn;
+            ClickerConfig.save();
+            clearAndInit();
+        }).dimensions(bx, sy, bw, 20).tooltip(Tooltip.of(Text.literal(I18n.t("Включает и выключает всю ценность: значки, авто-перекладку и клавиши. Правила не удаляются")))).build());
+        bx += bw + gap;
         addDrawableChild(ButtonWidget.builder(Text.literal(I18n.t("Авто: ") + onOff(ClickerConfig.valueAuto)), b -> {
             ClickerConfig.valueAuto = !ClickerConfig.valueAuto;
             ClickerConfig.save();

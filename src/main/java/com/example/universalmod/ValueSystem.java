@@ -337,12 +337,49 @@ public class ValueSystem {
         return enchOk(r, st);
     }
 
+    /**
+     * Уровень правила с учётом зачарований: у правил «по остроте / силе / защите / рывку» (стандартный набор)
+     * чем выше уровень зачарования на предмете, тем выше ценность (до {@link #MAX_TIER}).
+     */
+    public static int effTier(Rule r, ItemStack st) {
+        if (r.metric.isEmpty() || st.isEmpty()) return r.tier;
+        Map<String, Integer> e = enchMap(enchOf(st));
+        int bonus;
+        switch (r.metric) {
+            case "sharp": {
+                int l = lvl(e, "minecraft:sharpness");
+                bonus = l >= 5 ? 3 : l == 4 ? 2 : l >= 2 ? 1 : 0;
+                break;
+            }
+            case "power": {
+                int l = lvl(e, "minecraft:power");
+                bonus = l >= 5 ? 3 : l == 4 ? 2 : l >= 2 ? 1 : 0;
+                break;
+            }
+            case "lunge": {
+                int l = lvl(e, "minecraft:lunge");
+                bonus = l >= 3 ? 2 : l >= 2 ? 1 : 0;
+                break;
+            }
+            case "armor": {
+                int epf = lvl(e, "minecraft:protection") + 2 * (lvl(e, "minecraft:fire_protection")
+                        + lvl(e, "minecraft:blast_protection") + lvl(e, "minecraft:projectile_protection"));
+                bonus = epf >= 12 ? 3 : epf >= 8 ? 2 : epf >= 4 ? 1 : 0;
+                break;
+            }
+            default:
+                bonus = 0;
+        }
+        return Math.min(MAX_TIER, r.tier + bonus);
+    }
+
     private static int score(Rule r, ItemStack st) {
-        return r.tier * 10000 + (r.metric.isEmpty() ? 0 : metric(r.metric, st));
+        return effTier(r, st) * 10000 + (r.metric.isEmpty() ? 0 : metric(r.metric, st));
     }
 
     /** Оценка предмета для данного слота (0 — не ценный). Чем больше, тем ценнее. */
     public static int tier(ItemStack st, int slot) {
+        if (!ClickerConfig.valueOn) return 0;
         int t = 0;
         for (Rule r : rules) {
             if (r.slot != slot || !matches(r, st)) continue;
@@ -354,11 +391,16 @@ public class ValueSystem {
 
     /** Самое ценное правило для предмета (для значка и подсказки). */
     public static Rule best(ItemStack st) {
-        if (st.isEmpty() || rules.isEmpty()) return null;
+        if (!ClickerConfig.valueOn || st.isEmpty() || rules.isEmpty()) return null;
         Rule b = null;
+        int bt = -1;
         for (Rule r : rules) {
-            if (b != null && r.tier <= b.tier) continue;
-            if (matches(r, st)) b = r;
+            if (!matches(r, st)) continue;
+            int t = effTier(r, st);
+            if (t > bt) {
+                b = r;
+                bt = t;
+            }
         }
         return b;
     }
@@ -394,6 +436,7 @@ public class ValueSystem {
 
     /** Нажатие клавиши в окне инвентаря/сундука. true — съели нажатие. */
     public static boolean onKey(HandledScreen<?> screen, Slot focused, KeyInput input) {
+        if (!ClickerConfig.valueOn) return false;
         MinecraftClient mc = MinecraftClient.getInstance();
         if (!marking.isEmpty()) {
             int k = input.key();
@@ -430,6 +473,10 @@ public class ValueSystem {
     /** Клавиша отметки вне инвентаря: предмет в руке становится ценным для своего же слота (ещё раз — уровень выше). */
     public static void markHand(MinecraftClient mc) {
         if (mc.player == null) return;
+        if (!ClickerConfig.valueOn) {
+            say(mc, I18n.t("Ценность выключена"));
+            return;
+        }
         ItemStack st = mc.player.getMainHandStack();
         if (st.isEmpty() && !mc.player.getOffHandStack().isEmpty()) {
             assign(mc, mc.player.getOffHandStack(), OFFHAND);
@@ -621,6 +668,10 @@ public class ValueSystem {
 
     /** Запуск перекладки (по кнопке/клавише или авто). */
     public static void start(MinecraftClient mc, boolean manual) {
+        if (!ClickerConfig.valueOn) {
+            if (manual) say(mc, I18n.t("Ценность выключена"));
+            return;
+        }
         if (rules.isEmpty()) {
             if (manual) say(mc, I18n.t("Нет ценных предметов: наведите на предмет и нажмите клавишу отметки"));
             return;
@@ -652,6 +703,12 @@ public class ValueSystem {
     }
 
     public static void tick(MinecraftClient mc) {
+        if (!ClickerConfig.valueOn) {
+            if (cursorStep >= 0 && mc.player != null) restoreCursor(mc);
+            running = false;
+            marking = ItemStack.EMPTY;
+            return;
+        }
         ClientPlayerEntity p = mc.player;
         if (p == null || !(mc.currentScreen instanceof HandledScreen<?> hs) || mc.currentScreen instanceof CreativeInventoryScreen) {
             if (cursorStep >= 0) restoreCursor(mc);
@@ -1050,7 +1107,7 @@ public class ValueSystem {
     public static void drawMarks(DrawContext ctx, ScreenHandler h, int x, int y) {
         screenX = x;
         screenY = y;
-        if (!ClickerConfig.valueMarks || rules.isEmpty()) return;
+        if (!ClickerConfig.valueOn || !ClickerConfig.valueMarks || rules.isEmpty()) return;
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null) return;
         PlayerInventory inv = mc.player.getInventory();
@@ -1070,9 +1127,10 @@ public class ValueSystem {
             if (!s.hasStack()) continue;
             Rule r = best(s.getStack());
             if (r == null) continue;
-            int col = TIER_COLORS[r.tier];
+            int et = effTier(r, s.getStack());
+            int col = TIER_COLORS[et];
             ctx.fill(sx, sy, sx + 6, sy + 7, 0xCC000000);
-            ctx.drawText(tr, Text.literal(String.valueOf(r.tier)), sx + 1, sy, col, false);
+            ctx.drawText(tr, Text.literal(String.valueOf(et)), sx + 1, sy, col, false);
         }
         if (!marking.isEmpty()) {
             String t = I18n.t("Отметка: нажмите 1–9 или F, Esc — отмена");
